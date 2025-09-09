@@ -27,7 +27,7 @@ const findById= (id) => {
 const create = (newUser) =>{
     //gerando o id do proximo item(usuario)
     // const newId = users.length> 0 ? 'sim' : '1';
-    const newId = user.length > 0 ? users[users.length -1].id + 1 : 1;
+    const newId = users.length > 0 ? users[users.length -1].id + 1 : 1;
 
     //criando um novo usuario com id novo 
     const userWithId = {id: newId, ...newUser};
@@ -38,8 +38,27 @@ const create = (newUser) =>{
     return userWithId;
 }
 
+
+//funcao para deletar um usuario
+
+const deleteUser = (id) => {
+        // descobrir o index do elemento para excluir
+        const index= users.findIndex(user => user.id === id);
+        if(index !== -1){
+            //const deleteUser = users[index];
+            const [deleteUser] = users.splice(index,1);
+            return deleteUser;
+        
+        }
+        return null;
+}
+
 module.exports = {
     findAll,
     findById,
-    create
+    create,
+    deleteUser
 }
+
+// duas metados e duas rotas
+

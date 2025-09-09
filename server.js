@@ -37,6 +37,8 @@ const express = require('express')
 
 //criar uam aplicacao express
 const app = express();
+//definir para que o express analise json no corpo das requisiçoes
+app.use(express.json());
 
 const userRoutes = require('./src/routes/userRoutes');
 

@@ -33,6 +33,16 @@ const userController = require('../controller/userController');
 
 
 router.get('/list', userController.getAllUsers);
+//criando a rota que ira obter os dados de usuarios por id
+//localhost:800/api/user/
+router.get('/:id', userController.getUserById);
 
+
+//criando uma rota que ira criar um novo usuario
+//localhost:800/api/user/
+router.post('/', userController.createUser);
+
+//criando uma rota que ira deletar um usuario
+router.delete('/:id', userController.deleteUser);
 
 module.exports =router;
