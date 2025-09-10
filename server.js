@@ -39,6 +39,7 @@ const express = require('express')
 const app = express();
 //definir para que o express analise json no corpo das requisiçoes
 app.use(express.json());
+W
 
 const userRoutes = require('./src/routes/userRoutes');
 
